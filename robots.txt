@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /*cutout*
+Disallow: /*companion*
 
 User-agent: Googlebot-Image
 Allow: /
@@ -7,5 +9,8 @@ Allow: /*.jpg$
 Allow: /*.jpeg$
 Allow: /*.webp$
 Allow: /*.png$
+Disallow: /*cutout*
+Disallow: /*companion*
+Disallow: /demo-*
 
 Sitemap: https://www.musadivarci.com.tr/sitemap.xml
