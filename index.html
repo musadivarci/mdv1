@@ -251,24 +251,23 @@
     }
     .nextgen-halo-backlight {
       position: absolute;
-      top: 42%;
+      top: 44%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(196, 96, 59, 0.42) 0%, rgba(75, 134, 216, 0.24) 44%, transparent 74%);
-      filter: blur(34px);
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(215, 110, 70, 0.35) 0%, rgba(75, 134, 216, 0.22) 48%, transparent 74%);
+      filter: blur(28px);
       border-radius: 50%;
       pointer-events: none;
-      z-index: 0;
-      opacity: 0.75;
-      transition: all .5s ease;
+      z-index: 2;
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity .45s ease, transform .45s ease;
     }
     .nextgen-halo-wrap:hover .nextgen-halo-backlight {
-      width: 340px;
-      height: 340px;
-      opacity: 1;
-      background: radial-gradient(circle, rgba(215, 110, 70, 0.55) 0%, rgba(75, 134, 216, 0.32) 46%, transparent 76%);
+      opacity: 0.45;
+      transform: translate(-50%, -50%) scale(1.06);
     }
     .nextgen-halo-wrap picture {
       position: relative;
@@ -284,8 +283,8 @@
       max-width: 300px;
       height: auto;
       display: block;
-      -webkit-mask-image: radial-gradient(ellipse 78% 85% at 50% 47%, black 58%, rgba(0, 0, 0, 0.68) 78%, transparent 98%);
-      mask-image: radial-gradient(ellipse 78% 85% at 50% 47%, black 58%, rgba(0, 0, 0, 0.68) 78%, transparent 98%);
+      -webkit-mask-image: radial-gradient(ellipse 49% 47% at 50% 47%, black 58%, rgba(0, 0, 0, 0.78) 72%, rgba(0, 0, 0, 0.28) 86%, transparent 98%);
+      mask-image: radial-gradient(ellipse 49% 47% at 50% 47%, black 58%, rgba(0, 0, 0, 0.78) 72%, rgba(0, 0, 0, 0.28) 86%, transparent 98%);
       transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1), filter .4s ease;
     }
     .nextgen-halo-wrap:hover .nextgen-halo-img {
@@ -676,7 +675,7 @@
       <span>© 2026 Musa Divarcı</span>
       <span class="footer-motto">I had to do it the hard way</span>
       <span>Yazılım Geliştirici · Software Developer · Since 2001</span>
-      <span>Build 20261203-2322</span>
+      <span>Build 20261203-2331</span>
     </footer>
   </div>
 
