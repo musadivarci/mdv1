@@ -208,8 +208,34 @@
     .brand span { color: var(--blue); }
     .menu { display: flex; gap: 30px; font-size: 12px; color: var(--muted); }
     .menu a:hover { color: var(--ice); }
-    .hero { min-height: 82vh; padding: 76px 0 88px; display: flex; flex-direction: column; justify-content: center; }
-    .hero-main { display: flex; align-items: stretch; gap: 34px; min-width: 0; }
+    .hero { position: relative; min-height: 82vh; padding: 76px 0 88px; display: flex; flex-direction: column; justify-content: center; overflow: clip; }
+    .hero-backdrop {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: min(560px, 52vw);
+      pointer-events: none;
+      z-index: 0;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .55) 36%, black 68%, rgba(0, 0, 0, .4) 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 16%, black 72%, transparent 98%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .55) 36%, black 68%, rgba(0, 0, 0, .4) 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 16%, black 72%, transparent 98%);
+      mask-composite: intersect;
+    }
+    .hero-backdrop picture,
+    .hero-backdrop img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      opacity: .38;
+      filter: saturate(.82) contrast(1.06);
+    }
+    .hero-main { position: relative; z-index: 2; display: flex; align-items: stretch; gap: 34px; min-width: 0; }
     .retired-rail {
       width: 58px; flex: 0 0 58px;
       border-right: 1px solid rgba(220,232,245,.45);
@@ -233,64 +259,6 @@
       text-shadow: 0 0 8px rgba(200,74,79,.06);
     }
     .hero-copy { min-width: 0; flex: 1; max-width: 100%; }
-    .hero-flex-wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 36px;
-      min-width: 0;
-    }
-    .nextgen-halo-wrap {
-      position: relative;
-      width: 320px;
-      height: 380px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .nextgen-halo-backlight {
-      position: absolute;
-      top: 44%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(215, 110, 70, 0.35) 0%, rgba(75, 134, 216, 0.22) 48%, transparent 74%);
-      filter: blur(28px);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 2;
-      mix-blend-mode: screen;
-      opacity: 0;
-      transition: opacity .45s ease, transform .45s ease;
-    }
-    .nextgen-halo-wrap:hover .nextgen-halo-backlight {
-      opacity: 0.45;
-      transform: translate(-50%, -50%) scale(1.06);
-    }
-    .nextgen-halo-wrap picture {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 300px;
-      display: block;
-    }
-    .nextgen-halo-img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      display: block;
-      -webkit-mask-image: radial-gradient(ellipse 49% 47% at 50% 47%, black 58%, rgba(0, 0, 0, 0.78) 72%, rgba(0, 0, 0, 0.28) 86%, transparent 98%);
-      mask-image: radial-gradient(ellipse 49% 47% at 50% 47%, black 58%, rgba(0, 0, 0, 0.78) 72%, rgba(0, 0, 0, 0.28) 86%, transparent 98%);
-      transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1), filter .4s ease;
-    }
-    .nextgen-halo-wrap:hover .nextgen-halo-img {
-      transform: translateY(-4px) scale(1.02);
-      filter: brightness(1.05) contrast(1.03);
-    }
     .overline { margin-bottom: 26px; font-size: 11px; letter-spacing: .18em; text-transform: none; color: var(--blue2); }
     .wordmark { white-space: nowrap; line-height: .82; max-width: 100%; margin: 0; font-weight: normal; }
     .wordmark span { font-size: clamp(68px, 10.5vw, 150px); font-weight: 300; letter-spacing: -.075em; }
@@ -299,7 +267,7 @@
     .tagline { margin-top: 34px; font-size: 11px; letter-spacing: .28em; color: #c7d0da; }
     .tagline:before { content: ""; display: block; width: 56px; height: 1px; background: var(--blue); margin-bottom: 22px; }
     .tagline strong { font-weight: 400; color: var(--blue2); }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: end; margin-top: 58px; min-width: 0; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: end; margin-top: 58px; min-width: 0; }
     .role { font-size: clamp(22px, 2.4vw, 35px); line-height: 1.12; letter-spacing: -.035em; color: #aeb9c6; }
     .hero-meta { display: flex; gap: 28px; margin-top: 22px; font-size: 11px; color: #6f8195; letter-spacing: .1em; }
     .tech-line { margin-top: 11px; font-size: 9px; letter-spacing: .16em; color: #637386; overflow-wrap: anywhere; }
@@ -448,18 +416,7 @@
       .retired-rail { width: 34px; flex: 0 0 34px; }
       .retired-rail span { font-size: 9px; letter-spacing: .05em; }
       .hero-copy { width: calc(100% - 46px); max-width: calc(100% - 46px); }
-      .hero-flex-wrap { flex-direction: column; align-items: flex-start; gap: 24px; }
-      .nextgen-halo-wrap {
-        width: 100%;
-        max-width: 270px;
-        height: 330px;
-        margin-top: 20px;
-        align-self: center;
-      }
-      .nextgen-halo-backlight {
-        width: 220px;
-        height: 220px;
-      }
+      .hero-backdrop { inline-size: 100%; opacity: .55; }
       .overline { font-size: 9px; letter-spacing: .11em; line-height: 1.45; margin-bottom: 18px; overflow-wrap: anywhere; }
       .wordmark { white-space: nowrap; width: 100%; max-width: 100%; overflow: visible; }
       .wordmark span { font-size: clamp(46px, 13vw, 68px); letter-spacing: -.07em; }
@@ -503,23 +460,18 @@
     </nav>
     
     <header class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <picture>
+          <source srcset="/musa-divarci-editorial.webp" type="image/webp">
+          <img src="/musa-divarci.jpg" alt="Musa DİVARCI — Yazılım Geliştirici ve Bilişim Profesyoneli" width="720" height="900" loading="eager" decoding="async">
+        </picture>
+      </div>
       <div class="hero-main">
         <div class="retired-rail"><span>RETIRED</span></div>
         <div class="hero-copy">
-          <div class="hero-flex-wrap">
-            <div>
-              <div class="overline">SOFTWARE DEVELOPMENT &amp; INFORMATION SYSTEMS</div>
-              <h1 class="wordmark"><span class="musa">musa</span><span class="divarci">Divarcı</span></h1>
-              <div class="tagline">I had to do it the <strong>hard way</strong></div>
-            </div>
-            <div class="nextgen-halo-wrap">
-              <div class="nextgen-halo-backlight"></div>
-              <picture>
-                <source srcset="/musa-divarci-studio.webp" type="image/webp">
-                <img class="nextgen-halo-img" src="/musa-divarci-studio.jpg" alt="Musa DİVARCI — Yazılım Geliştirici ve Bilişim Profesyoneli" width="300" height="375" loading="eager" decoding="async">
-              </picture>
-            </div>
-          </div>
+          <div class="overline">SOFTWARE DEVELOPMENT &amp; INFORMATION SYSTEMS</div>
+          <h1 class="wordmark"><span class="musa">musa</span><span class="divarci">Divarcı</span></h1>
+          <div class="tagline">I had to do it the <strong>hard way</strong></div>
         </div>
       </div>
       <div class="hero-grid">
@@ -675,7 +627,7 @@
       <span>© 2026 Musa Divarcı</span>
       <span class="footer-motto">I had to do it the hard way</span>
       <span>Yazılım Geliştirici · Software Developer · Since 2001</span>
-      <span>Build 20261203-2331</span>
+      <span>Build 20261204-2225</span>
     </footer>
   </div>
 
