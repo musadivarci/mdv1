@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#07101a">
-  <title>Musa DİVARCI — Portre Yerleşim Konseptleri (Demo)</title>
+  <title>Musa DİVARCI — Geçişli Portre Konseptleri (Demo)</title>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -17,15 +17,12 @@
 
     :root {
       --bg: #07101a;
-      --bg-panel: #0a1625;
       --ink: #f2f5f8;
       --muted: #8d9bad;
-      --line: rgba(167, 191, 218, .18);
-      --line-strong: rgba(167, 191, 218, .34);
+      --line: rgba(167, 191, 218, .16);
       --blue: #4b86d8;
       --blue2: #83a9d8;
       --ice: #dce8f5;
-      --terra: #c4603b;
     }
 
     * { box-sizing: border-box; }
@@ -90,8 +87,8 @@
       font-size: 11px;
       letter-spacing: .08em;
       padding: 4px 10px;
-      border: 1px solid rgba(196, 96, 59, .45);
-      color: #ebb29b;
+      border: 1px solid rgba(131, 169, 216, .35);
+      color: var(--blue2);
       border-radius: 3px;
     }
 
@@ -198,6 +195,7 @@
     }
 
     .wordmark span {
+      font-size: clamp(3.6rem, 1.4rem + 6.8vw, 8.6rem);
       font-weight: 300;
       letter-spacing: -.075em;
     }
@@ -222,6 +220,16 @@
     }
 
     .tagline strong { font-weight: 400; color: var(--blue2); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: end;
+      margin-block-start: 56px;
+      position: relative;
+      z-index: 2;
+    }
 
     .role {
       font-size: clamp(1.35rem, 1rem + 1.15vw, 2.1rem);
@@ -272,242 +280,146 @@
     }
 
     /* =====================================================================
-       KONSEPT 1: EDİTORYAL MONOGRAF (Asimetrik 2 Kolonlu Dossier)
+       KONSEPT 1: ATMOSFERİK SAĞ ARKA PLAN GEÇİŞİ (Nature bölümüyle aynı dil)
        ===================================================================== */
-    .hero-v1 {
-      padding-block: 64px 76px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(290px, 400px);
-      gap: 56px;
-      align-items: stretch;
-    }
-
-    .v1-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 44px;
-      min-inline-size: 0;
-    }
-
-    .v1-top {
-      display: flex;
-      align-items: stretch;
-      gap: 28px;
-      min-inline-size: 0;
-    }
-
-    .v1-copy { min-inline-size: 0; flex: 1; }
-    .v1-copy .wordmark span { font-size: clamp(3.4rem, 1.2rem + 5.8vw, 6.75rem); }
-
-    .v1-bottom {
-      padding-block-start: 28px;
-      border-block-start: 1px solid var(--line);
-      display: grid;
-      gap: 24px;
-    }
-
-    .v1-plate {
-      margin: 0;
-      border: 1px solid var(--line);
-      background: rgba(10, 22, 37, .65);
-      border-radius: 3px;
-      display: flex;
-      flex-direction: column;
-      overflow: clip;
-    }
-
-    .v1-plate-media {
+    .hero-blend-1 {
       position: relative;
-      aspect-ratio: 4 / 5;
-      inline-size: 100%;
-      flex: 1;
-      background: #08121e;
+      min-block-size: 76dvh;
+      padding-block: 76px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       overflow: clip;
     }
 
-    .v1-plate-media img {
+    .h1-backdrop {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: min(560px, 52vw);
+      pointer-events: none;
+      z-index: 0;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .55) 36%, black 68%, rgba(0, 0, 0, .4) 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 16%, black 72%, transparent 98%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .55) 36%, black 68%, rgba(0, 0, 0, .4) 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 16%, black 72%, transparent 98%);
+      mask-composite: intersect;
+    }
+
+    .h1-backdrop img {
       display: block;
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
       object-position: center 14%;
-      filter: contrast(1.04) saturate(0.95);
-      transition: transform .5s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: .38;
+      filter: saturate(.82) contrast(1.06);
     }
 
-    .v1-plate:hover .v1-plate-media img {
-      transform: scale(1.02);
-    }
-
-    .v1-plate-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(7, 16, 26, .65) 0%, transparent 32%);
-      pointer-events: none;
-    }
-
-    .v1-plate-caption {
-      padding: 14px 18px;
-      border-block-start: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .v1-plate-caption strong {
-      color: var(--ice);
-      font-weight: 500;
-      letter-spacing: .04em;
-    }
-
-    /* =====================================================================
-       KONSEPT 2: SOL RAY KÜNYE (Saf Tipografik Hero + 230px Kolon Portresi)
-       ===================================================================== */
-    .hero-v2 {
-      padding-block: 72px 84px;
-    }
-
-    .v2-top {
+    .h1-foreground {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: stretch;
       gap: 34px;
       min-inline-size: 0;
     }
 
-    .v2-top .wordmark span { font-size: clamp(3.8rem, 1.5rem + 7.5vw, 9.2rem); }
-
-    .v2-identity-grid {
-      margin-block-start: 56px;
-      padding-block-start: 42px;
-      border-block-start: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1fr);
-      gap: 56px;
-      align-items: start;
-    }
-
-    .v2-portrait-block {
+    /* =====================================================================
+       KONSEPT 2: YUMUŞAK SİS GEÇİŞİ (Desaturated Soft Mist Vignette)
+       ===================================================================== */
+    .hero-blend-2 {
+      padding-block: 72px 84px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: center;
     }
 
-    .v2-portrait-frame {
-      aspect-ratio: 1 / 1;
-      inline-size: 100%;
-      border: 1px solid var(--line-strong);
-      border-radius: 3px;
-      overflow: clip;
-      background: #08121e;
-    }
-
-    .v2-portrait-frame img {
-      display: block;
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      filter: contrast(1.03);
-    }
-
-    .v2-portrait-meta {
-      font-size: 11px;
-      line-height: 1.55;
-      color: var(--muted);
-      border-inline-start: 2px solid var(--blue);
-      padding-inline-start: 10px;
-    }
-
-    .v2-portrait-meta strong {
-      display: block;
-      color: var(--ice);
-      font-weight: 500;
-    }
-
-    /* =====================================================================
-       KONSEPT 3: MİMARİ SAHNE & ZEMİN ÇİZGİSİ (Grounded Studio Stage)
-       ===================================================================== */
-    .hero-v3 {
-      padding-block-start: 56px;
-    }
-
-    .v3-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 380px);
-      gap: 48px;
-      align-items: end;
-      border-block-end: 1px solid var(--line-strong);
-    }
-
-    .v3-left {
+    .h2-top {
       display: flex;
-      align-items: stretch;
-      gap: 30px;
-      padding-block: 24px 52px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
       min-inline-size: 0;
     }
 
-    .v3-left .wordmark span { font-size: clamp(3.4rem, 1.2rem + 6vw, 7.2rem); }
-
-    .v3-portrait-stage {
-      position: relative;
-      border-inline: 1px solid var(--line);
-      border-block-start: 1px solid var(--line);
-      background:
-        radial-gradient(circle at 50% 42%, rgba(196, 96, 59, .14), rgba(75, 134, 216, .1) 48%, rgba(7, 16, 26, .95) 85%),
-        #07101a;
-      padding-block-start: 20px;
-      padding-inline: 16px;
-      overflow: clip;
-    }
-
-    .v3-stage-tag {
+    .h2-left {
       display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      letter-spacing: .12em;
-      color: var(--blue2);
-      padding-block-end: 8px;
-      border-block-end: 1px solid rgba(167, 191, 218, .12);
+      align-items: stretch;
+      gap: 34px;
+      min-inline-size: 0;
+      flex: 1;
     }
 
-    .v3-portrait-stage picture {
-      display: block;
-      inline-size: 100%;
+    .h2-mist-wrap {
+      inline-size: 310px;
+      flex-shrink: 0;
+      position: relative;
     }
 
-    .v3-portrait-stage img {
+    .h2-mist-wrap img {
       display: block;
       inline-size: 100%;
       block-size: auto;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      object-position: center top;
-      /* Softly blend studio photo into the architectural stage */
-      -webkit-mask-image: linear-gradient(to bottom, black 82%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 82%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
+      opacity: .76;
+      filter: saturate(.78) brightness(.94) contrast(1.04);
+      -webkit-mask-image: radial-gradient(ellipse 46% 45% at 50% 42%, black 28%, rgba(0, 0, 0, .48) 60%, transparent 93%);
+      mask-image: radial-gradient(ellipse 46% 45% at 50% 42%, black 28%, rgba(0, 0, 0, .48) 60%, transparent 93%);
+      transition: opacity .45s ease, filter .45s ease;
     }
 
-    .v3-bottom-grid {
-      padding-block: 40px 76px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
+    .h2-mist-wrap:hover img {
+      opacity: .90;
+      filter: saturate(.88) brightness(.98) contrast(1.05);
     }
 
-    /* Concept Note Callout */
+    /* =====================================================================
+       KONSEPT 3: MONOKROM / MAVİ TONLU SİLÜET GEÇİŞİ (Editorial Watermark)
+       ===================================================================== */
+    .hero-blend-3 {
+      position: relative;
+      min-block-size: 76dvh;
+      padding-block: 76px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: clip;
+    }
+
+    .h3-silhouette {
+      position: absolute;
+      inset-block-start: 28px;
+      inset-inline-end: 2%;
+      inline-size: min(440px, 42vw);
+      pointer-events: none;
+      z-index: 0;
+      -webkit-mask-image: radial-gradient(ellipse 48% 48% at 50% 45%, black 34%, rgba(0, 0, 0, .42) 66%, transparent 96%);
+      mask-image: radial-gradient(ellipse 48% 48% at 50% 45%, black 34%, rgba(0, 0, 0, .42) 66%, transparent 96%);
+    }
+
+    .h3-silhouette img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      opacity: .36;
+      mix-blend-mode: luminosity;
+      filter: contrast(1.12) brightness(.9);
+    }
+
+    /* Concept Note */
     .concept-note {
       margin-block: 0 36px;
-      padding: 18px 22px;
+      padding: 16px 20px;
       border: 1px solid var(--line);
-      border-inline-start: 2px solid var(--terra);
-      background: rgba(10, 22, 37, .55);
+      border-inline-start: 2px solid var(--blue2);
+      background: rgba(10, 22, 37, .45);
       border-radius: 4px;
       font-size: 13px;
       line-height: 1.65;
@@ -519,9 +431,9 @@
       margin-inline-end: 8px;
     }
 
-    /* Standard Sections (shared with index.html) */
-    section { padding-block: 96px; border-block-start: 1px solid var(--line); }
-    .head { display: grid; grid-template-columns: 230px 1fr; gap: 70px; margin-block-end: 56px; }
+    /* Standard Sections */
+    section { padding-block: 88px; border-block-start: 1px solid var(--line); }
+    .head { display: grid; grid-template-columns: 230px 1fr; gap: 70px; margin-block-end: 52px; }
     .kicker { font-size: 11px; letter-spacing: .18em; color: var(--blue2); }
     h2 { font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem); line-height: .94; letter-spacing: -.055em; margin: 0; font-weight: 400; }
 
@@ -554,20 +466,14 @@
       color: #637487;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 920px) {
       .wrap, .demo-bar-inner { inline-size: calc(100% - 32px); }
       .menu { display: none; }
-      .hero-v1,
-      .v2-identity-grid,
-      .v3-stage,
-      .v3-bottom-grid,
-      .head {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
-      }
-      .v1-plate { max-inline-size: 380px; }
-      .v2-portrait-block { max-inline-size: 240px; }
-      .v3-portrait-stage { max-inline-size: 360px; }
+      .hero-grid, .head { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .h2-top { flex-direction: column; align-items: flex-start; }
+      .h2-mist-wrap { inline-size: min(260px, 72%); align-self: center; }
+      .h1-backdrop { inline-size: 100%; opacity: .55; }
+      .h3-silhouette { inline-size: 72%; inset-inline-end: 0; opacity: .55; }
       .projects-grid { margin-inline-start: 0; }
       .retired-rail { inline-size: 36px; flex: 0 0 36px; }
       .retired-rail span { font-size: 10px; }
@@ -585,13 +491,13 @@
   <div class="demo-bar" role="region" aria-label="Yerleşim konsept seçici">
     <div class="demo-bar-inner">
       <div class="demo-meta">
-        <span class="demo-badge">DEMO // YERLEŞİM ÇALIŞMASI</span>
+        <span class="demo-badge">DEMO // GEÇİŞLİ PORTRE</span>
         <a class="demo-back" href="/">← Canlı Ana Sayfa</a>
       </div>
-      <div class="demo-tabs" role="group" aria-label="Portre yerleşim seçenekleri">
-        <button type="button" class="demo-btn" data-layout="1" aria-pressed="true">1 · Editoryal Monograf</button>
-        <button type="button" class="demo-btn" data-layout="2" aria-pressed="false">2 · Sol Ray Künye</button>
-        <button type="button" class="demo-btn" data-layout="3" aria-pressed="false">3 · Zemin Çizgili Sahne</button>
+      <div class="demo-tabs" role="group" aria-label="Geçişli portre seçenekleri">
+        <button type="button" class="demo-btn" data-layout="1" aria-pressed="true">1 · Atmosferik Arka Plan</button>
+        <button type="button" class="demo-btn" data-layout="2" aria-pressed="false">2 · Yumuşak Sis Geçişi</button>
+        <button type="button" class="demo-btn" data-layout="3" aria-pressed="false">3 · Monokrom Silüet</button>
       </div>
     </div>
   </div>
@@ -606,58 +512,17 @@
       </div>
     </nav>
 
-    <!-- KONSEPT 1: EDİTORYAL MONOGRAF -->
+    <!-- KONSEPT 1: ATMOSFERİK SAĞ ARKA PLAN GEÇİŞİ -->
     <section id="view-1" class="layout-view active" style="border-block-start: 0; padding-block: 0;">
-      <header class="hero-v1">
-        <div class="v1-left">
-          <div class="v1-top">
-            <div class="retired-rail"><span>RETIRED</span></div>
-            <div class="v1-copy">
-              <div class="overline">SOFTWARE DEVELOPMENT &amp; INFORMATION SYSTEMS</div>
-              <h1 class="wordmark"><span class="musa">musa</span><span class="divarci">Divarcı</span></h1>
-              <div class="tagline">I had to do it the <strong>hard way</strong></div>
-            </div>
-          </div>
-
-          <div class="v1-bottom">
-            <div>
-              <div class="role">Yazılım Geliştirici · Software Developer<br>.NET / C# · Systems · Architecture</div>
-              <div class="hero-meta"><span>Since 2001</span><span>Türkiye</span></div>
-              <div class="tech-line">C# <span>·</span> .NET <span>·</span> ASP.NET Core <span>·</span> SQL <span>·</span> Python <span>·</span> TypeScript <span>·</span> React <span>·</span> Cisco</div>
-            </div>
-            <div>
-              <div class="summary">2001 yılında web ve sunucu taraflı geliştirme ile başlayan, .NET/C#, veritabanı mimarileri, sistem ve ağ teknolojileri üzerinden teknoloji yönetimine uzanan 20 yılı aşkın yazılım geliştirme ve bilişim deneyimi.</div>
-              <div class="motto">
-                <div class="motto-main">Bunun nasıl çalıştığını merak ediyorum.</div>
-                <div class="motto-sub">I WONDER HOW THIS WORKS.</div>
-              </div>
-            </div>
-          </div>
+      <header class="hero-blend-1">
+        <div class="h1-backdrop" aria-hidden="true">
+          <picture>
+            <source srcset="/musa-divarci-editorial.webp" type="image/webp">
+            <img src="/musa-divarci.jpg" alt="" width="720" height="900" loading="eager" decoding="async">
+          </picture>
         </div>
 
-        <figure class="v1-plate">
-          <div class="v1-plate-media">
-            <picture>
-              <source srcset="/musa-divarci-editorial.webp" type="image/webp">
-              <img src="/musa-divarci.jpg" alt="Musa DİVARCI — Yazılım Geliştirici ve Bilişim Profesyoneli" width="720" height="900" loading="eager" decoding="async">
-            </picture>
-          </div>
-          <figcaption class="v1-plate-caption">
-            <strong>Musa DİVARCI</strong>
-            <span>Portre · 2001–2026</span>
-          </figcaption>
-        </figure>
-      </header>
-
-      <div class="concept-note">
-        <strong>Konsept 1 (Editoryal Monograf):</strong> Fotoğraf boşlukta süzülmek yerine 12 sütunlu ızgaranın sağ kolonuna gerçek ofis ortamıyla oturtulur. Sol bloktaki tipografi ve özet ile aynı üst/alt eksende hizalanır; Google için de en temiz doğal portre sinyalini verir.
-      </div>
-    </section>
-
-    <!-- KONSEPT 2: SOL RAY KÜNYE -->
-    <section id="view-2" class="layout-view" style="border-block-start: 0; padding-block: 0;">
-      <header class="hero-v2">
-        <div class="v2-top">
+        <div class="h1-foreground">
           <div class="retired-rail"><span>RETIRED</span></div>
           <div style="min-inline-size: 0; flex: 1;">
             <div class="overline">SOFTWARE DEVELOPMENT &amp; INFORMATION SYSTEMS</div>
@@ -666,26 +531,12 @@
           </div>
         </div>
 
-        <div class="v2-identity-grid">
-          <div class="v2-portrait-block">
-            <div class="v2-portrait-frame">
-              <picture>
-                <source srcset="/musa-divarci.webp" type="image/webp">
-                <img src="/musa-divarci.jpg" alt="Musa DİVARCI — Yazılım Geliştirici ve Bilişim Profesyoneli" width="1024" height="1024" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <div class="v2-portrait-meta">
-              <strong>Musa DİVARCI</strong>
-              Yazılım Geliştirici · Since 2001 · Türkiye
-            </div>
-          </div>
-
+        <div class="hero-grid">
           <div>
             <div class="role">Yazılım Geliştirici · Software Developer<br>.NET / C# · Systems · Architecture</div>
             <div class="hero-meta"><span>Since 2001</span><span>Türkiye</span></div>
             <div class="tech-line">C# <span>·</span> .NET <span>·</span> ASP.NET Core <span>·</span> SQL <span>·</span> Python <span>·</span> TypeScript <span>·</span> React <span>·</span> Cisco</div>
           </div>
-
           <div>
             <div class="summary">2001 yılında web ve sunucu taraflı geliştirme ile başlayan, .NET/C#, veritabanı mimarileri, sistem ve ağ teknolojileri üzerinden teknoloji yönetimine uzanan 20 yılı aşkın yazılım geliştirme ve bilişim deneyimi.</div>
             <div class="motto">
@@ -697,15 +548,15 @@
       </header>
 
       <div class="concept-note">
-        <strong>Konsept 2 (Sol Ray Künye):</strong> Dev <code>musaDivarcı</code> wordmark'ı tamamen saf ve engelsiz kalır. Portre, aşağıdaki bölümlerin de kullandığı <code>230px</code> sol yapısal sütuna kare künye kartı olarak yerleşir; sayfa omurgasıyla birebir aynı hizayı paylaşır.
+        <strong>Konsept 1 (Atmosferik Arka Plan):</strong> Sayfanın altındaki Doğa bölümüyle birebir aynı görsel dil. Portre sağ tarafta düşük opaklıkla (`%38`) arka planda nefes alır, kenarları 4 yönden koyu laciverte erir; tipografinin önüne geçmez, yapıştırılmış gibi durmaz.
       </div>
     </section>
 
-    <!-- KONSEPT 3: ZEMİN ÇİZGİLİ SAHNE -->
-    <section id="view-3" class="layout-view" style="border-block-start: 0; padding-block: 0;">
-      <header class="hero-v3">
-        <div class="v3-stage">
-          <div class="v3-left">
+    <!-- KONSEPT 2: YUMUŞAK SİS GEÇİŞİ -->
+    <section id="view-2" class="layout-view" style="border-block-start: 0; padding-block: 0;">
+      <header class="hero-blend-2">
+        <div class="h2-top">
+          <div class="h2-left">
             <div class="retired-rail"><span>RETIRED</span></div>
             <div style="min-inline-size: 0; flex: 1;">
               <div class="overline">SOFTWARE DEVELOPMENT &amp; INFORMATION SYSTEMS</div>
@@ -714,11 +565,7 @@
             </div>
           </div>
 
-          <div class="v3-portrait-stage">
-            <div class="v3-stage-tag">
-              <span>ENTITY // MUSA DİVARCI</span>
-              <span>SINCE 2001</span>
-            </div>
+          <div class="h2-mist-wrap">
             <picture>
               <source srcset="/musa-divarci-studio.webp" type="image/webp">
               <img src="/musa-divarci-studio.jpg" alt="Musa DİVARCI — Yazılım Geliştirici ve Bilişim Profesyoneli" width="768" height="960" loading="lazy" decoding="async">
@@ -726,7 +573,7 @@
           </div>
         </div>
 
-        <div class="v3-bottom-grid">
+        <div class="hero-grid">
           <div>
             <div class="role">Yazılım Geliştirici · Software Developer<br>.NET / C# · Systems · Architecture</div>
             <div class="hero-meta"><span>Since 2001</span><span>Türkiye</span></div>
@@ -743,7 +590,47 @@
       </header>
 
       <div class="concept-note">
-        <strong>Konsept 3 (Zemin Çizgili Mimari Sahne):</strong> Koyu stüdyo portresi havada asılı kalmak yerine yatay zemin çizgisine (<code>border-block-end</code>) ve ince mimari sütun sınırlarına oturur. Portre çizimin/sayfanın bir parçası gibi yere basar.
+        <strong>Konsept 2 (Yumuşak Sis Geçişi):</strong> Canlı sitedeki yerleşime benzer ama gömlek doygunluğu ve parlaklık (`saturate 0.78`, `opacity 0.76`) kısılıp çok daha geniş, sisli bir radyal geçişle (`28% → 93%`) arka plana yedirilir. Gözü yormaz, parlak bir çıkartma gibi durmaz.
+      </div>
+    </section>
+
+    <!-- KONSEPT 3: MONOKROM SİLÜET GEÇİŞİ -->
+    <section id="view-3" class="layout-view" style="border-block-start: 0; padding-block: 0;">
+      <header class="hero-blend-3">
+        <div class="h3-silhouette" aria-hidden="true">
+          <picture>
+            <source srcset="/musa-divarci-studio.webp" type="image/webp">
+            <img src="/musa-divarci-studio.jpg" alt="" width="768" height="960" loading="lazy" decoding="async">
+          </picture>
+        </div>
+
+        <div class="h1-foreground">
+          <div class="retired-rail"><span>RETIRED</span></div>
+          <div style="min-inline-size: 0; flex: 1;">
+            <div class="overline">SOFTWARE DEVELOPMENT &amp; INFORMATION SYSTEMS</div>
+            <h1 class="wordmark"><span class="musa">musa</span><span class="divarci">Divarcı</span></h1>
+            <div class="tagline">I had to do it the <strong>hard way</strong></div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <div class="role">Yazılım Geliştirici · Software Developer<br>.NET / C# · Systems · Architecture</div>
+            <div class="hero-meta"><span>Since 2001</span><span>Türkiye</span></div>
+            <div class="tech-line">C# <span>·</span> .NET <span>·</span> ASP.NET Core <span>·</span> SQL <span>·</span> Python <span>·</span> TypeScript <span>·</span> React <span>·</span> Cisco</div>
+          </div>
+          <div>
+            <div class="summary">2001 yılında web ve sunucu taraflı geliştirme ile başlayan, .NET/C#, veritabanı mimarileri, sistem ve ağ teknolojileri üzerinden teknoloji yönetimine uzanan 20 yılı aşkın yazılım geliştirme ve bilişim deneyimi.</div>
+            <div class="motto">
+              <div class="motto-main">Bunun nasıl çalıştığını merak ediyorum.</div>
+              <div class="motto-sub">I WONDER HOW THIS WORKS.</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="concept-note">
+        <strong>Konsept 3 (Monokrom Silüet):</strong> Portre <code>mix-blend-mode: luminosity</code> ve `%36` opaklıkla tamamen sayfanın koyu lacivert/çelik mavisi paletine bürünür. Turuncu gömlek renk kontrastı ortadan kalkar; yazı ve portre tek bir sakin atmosferde birleşir.
       </div>
     </section>
 
@@ -777,7 +664,7 @@
     </section>
 
     <footer>
-      <span>© 2026 Musa Divarcı · Yerleşim Demo Sayfası (noindex)</span>
+      <span>© 2026 Musa Divarcı · Geçişli Portre Demo (noindex)</span>
       <span>musadivarci.com.tr/demo-layout</span>
     </footer>
   </div>
