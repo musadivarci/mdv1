@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://www.musadivarci.com.tr/musa-divarci.jpg" width="120" height="120" alt="Musa DİVARCI" style="border-radius: 50%; object-fit: cover;">
+  <img src="https://www.musadivarci.com.tr/musa-divarci-hero.jpg" width="120" height="120" alt="Musa DİVARCI" style="border-radius: 50%; object-fit: cover;">
 </p>
 
 # Hi, I'm Musa DİVARCI 👋
