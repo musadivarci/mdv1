@@ -20,6 +20,16 @@
   ],
   "redirects": [
     {
+      "source": "/musa-divarci.jpg",
+      "destination": "/musa-divarci-hero.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/img/musa-divarci.jpg",
+      "destination": "/musa-divarci-hero.jpg",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
