@@ -28,8 +28,8 @@
       "image": {
         "@type": "ImageObject",
         "@id": "https://www.musadivarci.com.tr/#primaryimage",
-        "url": "https://www.musadivarci.com.tr/musa-divarci.jpg",
-        "contentUrl": "https://www.musadivarci.com.tr/musa-divarci.jpg",
+        "url": "https://www.musadivarci.com.tr/musa-divarci-hero.jpg",
+        "contentUrl": "https://www.musadivarci.com.tr/musa-divarci-hero.jpg",
         "caption": "Musa DİVARCI — Yazılım Geliştirici ve Bilişim Profesyoneli",
         "description": "Musa DİVARCI resmi profil ve portre fotoğrafı",
         "width": 1024,
