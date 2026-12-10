@@ -215,15 +215,8 @@
       inset-inline-end: 0;
       inline-size: min(560px, 52vw);
       pointer-events: none;
-      z-index: 0;
-      -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .55) 36%, black 68%, rgba(0, 0, 0, .4) 92%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, black 16%, black 72%, transparent 98%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .55) 36%, black 68%, rgba(0, 0, 0, .4) 92%, transparent 100%),
-        linear-gradient(to bottom, transparent 0%, black 16%, black 72%, transparent 98%);
-      mask-composite: intersect;
+      z-index: 1;
+      overflow: hidden;
     }
     .hero-backdrop picture,
     .hero-backdrop img {
@@ -232,8 +225,8 @@
       block-size: 100%;
       object-fit: cover;
       object-position: center 14%;
-      opacity: .38;
-      filter: saturate(.82) contrast(1.06);
+      opacity: .68;
+      filter: saturate(.88) contrast(1.04);
     }
     .hero-main { position: relative; z-index: 2; display: flex; align-items: stretch; gap: 34px; min-width: 0; }
     .retired-rail {
