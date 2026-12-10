@@ -215,7 +215,7 @@
       inset-inline-end: 0;
       inline-size: min(560px, 52vw);
       pointer-events: none;
-      z-index: 1;
+      z-index: 0;
       overflow: hidden;
     }
     .hero-backdrop picture,
@@ -228,7 +228,7 @@
       opacity: .68;
       filter: saturate(.88) contrast(1.04);
     }
-    .hero-main { position: relative; z-index: 2; display: flex; align-items: stretch; gap: 34px; min-width: 0; }
+    .hero-main { position: relative; z-index: 1; display: flex; align-items: stretch; gap: 34px; min-width: 0; }
     .retired-rail {
       width: 58px; flex: 0 0 58px;
       border-right: 1px solid rgba(220,232,245,.45);
@@ -455,8 +455,8 @@
     <header class="hero">
       <div class="hero-backdrop" aria-hidden="true">
         <picture>
-          <source srcset="/musa-divarci-editorial.webp" type="image/webp">
-          <img src="/musa-divarci.jpg" alt="Musa DİVARCI — Yazılım Geliştirici ve Bilişim Profesyoneli" width="720" height="900" loading="eager" decoding="async">
+          <source srcset="/img/musa-divarci-editorial.webp" type="image/webp">
+          <img src="/img/musa-divarci.jpg" alt="Musa DİVARCI — Yazılım Geliştirici ve Bilişim Profesyoneli" width="720" height="900" loading="eager" decoding="async">
         </picture>
       </div>
       <div class="hero-main">
