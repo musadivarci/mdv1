@@ -21,6 +21,12 @@ Python is utilized for automation, data processing, backend utilities and develo
 
 Within Türkiye's Ministry of National Education (MEB), his public technology career was served in the Ministry Central Organization (Bakanlık Merkez Teşkilatı) at the General Directorate of Educational Technologies (Eğitim Teknolojileri Genel Müdürlüğü / YEĞİTEK) as Bilişim Teknolojileri Koordinatörü (Information Technologies Coordinator). His role was located within the Ministry Central Organization, coordinating enterprise educational technologies, IT systems, network infrastructures, and nationwide public education IT initiatives.
 
+## Academy and training experience
+
+- INTEL Education — Master Trainer (June 2008 – July 2012)
+- Microsoft System Academy — ITC (October 2009 – January 2016)
+- CISCO Network Academy — Network Professional (February 2010 – March 2017)
+
 ## Selected public software projects
 
 - Plex — Distributed Operations & Audit Platform

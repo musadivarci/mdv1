@@ -119,5 +119,22 @@
         "Azure OpenAI"
       ]
     }
+  ],
+  "academy_experience": [
+    {
+      "organization": "INTEL Education",
+      "role": "Master Trainer",
+      "period": "2008-06 to 2012-07"
+    },
+    {
+      "organization": "Microsoft System Academy",
+      "role": "ITC",
+      "period": "2009-10 to 2016-01"
+    },
+    {
+      "organization": "CISCO Network Academy",
+      "role": "Network Professional",
+      "period": "2010-02 to 2017-03"
+    }
   ]
 }
