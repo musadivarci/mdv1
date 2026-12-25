@@ -78,9 +78,38 @@
         "BT Koordinasyonu",
         "IT Coordination",
         "Proje Koordinasyonu",
-        "Project Coordination"
+        "Project Coordination",
+        "INTEL Education",
+        "Microsoft System Academy",
+        "CISCO Network Academy"
       ],
-      "description": "Musa DİVARCI, profesyonel yazılım geliştirme kariyerine 2001 yılında ASP ile başlayan; .NET/C#, backend mimarisi ve kurumsal yazılım geliştirme alanlarında çalışan, bilişim teknolojileri, sistem ve ağ altyapıları, teknoloji liderliği ve proje koordinasyonu deneyimine sahip bir Yazılım Geliştirici ve Bilişim Profesyonelidir."
+      "description": "Musa DİVARCI, profesyonel yazılım geliştirme kariyerine 2001 yılında ASP ile başlayan; .NET/C#, backend mimarisi ve kurumsal yazılım geliştirme alanlarında çalışan, bilişim teknolojileri, sistem ve ağ altyapıları, teknoloji liderliği ve proje koordinasyonu deneyimine sahip bir Yazılım Geliştirici ve Bilişim Profesyonelidir.",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Master Trainer",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "INTEL Education"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "ITC",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Microsoft System Academy"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Network Professional",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "CISCO Network Academy"
+          }
+        }
+      ]
     }
   ]
 }
