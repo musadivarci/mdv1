@@ -118,38 +118,6 @@
         "Anthropic Claude",
         "Azure OpenAI"
       ]
-    },
-    {
-      "name": "wondR",
-      "url": "https://github.com/musadivarci/wondr",
-      "description": "Personal learning and knowledge-retention platform.",
-      "technologies": [
-        "React",
-        "TypeScript",
-        "Supabase"
-      ]
-    },
-    {
-      "name": "Workout Tracker",
-      "url": "https://github.com/musadivarci/workout-tracker",
-      "description": "Mobile-first progressive-overload and workout-session tracker.",
-      "technologies": [
-        "Next.js 15",
-        "React 19",
-        "Supabase SSR",
-        "PostgreSQL"
-      ]
-    },
-    {
-      "name": "Kura",
-      "url": "https://github.com/musadivarci/Kura",
-      "description": "Classroom lottery and continuous assessment application.",
-      "technologies": [
-        "Node.js",
-        "SQLite WAL",
-        "Tailwind CSS",
-        "Web Audio API"
-      ]
     }
   ]
 }
