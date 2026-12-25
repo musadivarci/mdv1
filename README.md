@@ -8,7 +8,6 @@ The site presents a technology career spanning professional software development
 
 - [Plex](https://github.com/musadivarci/PlexV1) — .NET / C# backend architecture, Clean Architecture & background services
 - [Aegis](https://github.com/musadivarci/aegis) — Knowledge engine, structured workflows and Python data tooling
-- [wondR](https://github.com/musadivarci/wondr) — TypeScript / React product development
 
 ## Technical articles
 
